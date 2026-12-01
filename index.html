@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Eyes of the Universe</title>
+<meta name="description" content="An interactive meditation on loops, infinity and the universe looking back at itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#point">Eyes of the Universe</a>
+  <div class="bar-tools">
+    <button id="sound" class="chip" aria-pressed="false" type="button">Sound off</button>
+    <button id="ringBtn" class="ring-btn" type="button" aria-label="Chapters">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" class="ring-track"/><circle id="ringArc" cx="20" cy="20" r="15" class="ring-arc"/><circle id="ringDot" cx="20" cy="5" r="3" class="ring-dot"/></svg>
+    </button>
+  </div>
+</header>
+
+<nav id="menu" class="menu" hidden>
+  <div class="menu-inner">
+    <p class="menu-title">Every chapter is a point on one loop.</p>
+    <ol id="menuList"></ol>
+    <button id="menuClose" class="chip" type="button">Close</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- 0 -->
+<section class="hero" id="point" data-title="A point">
+  <div class="stage"><canvas aria-label="A single point of light among drifting stars"></canvas></div>
+  <div class="hero-text">
+    <p class="say big">This is a point.</p>
+    <p class="say">It has no size, so there is no telling how far away it is.</p>
+    <p class="hint" id="travelRead">Press and hold anywhere on the sky to move toward it.</p>
+    <div class="row">
+      <button class="btn primary" id="beginSound" type="button">Begin with sound</button>
+      <button class="btn" id="beginQuiet" type="button">Begin in silence</button>
+    </div>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="ch" id="loop" data-title="The loop">
+  <div class="stage"><canvas aria-label="A point travelling around a circle"></canvas></div>
+  <div class="text">
+    <h2>The oldest machine</h2>
+    <p class="say">Send it all the way around and it comes back to where it started.</p>
+    <p class="say">A loop is the oldest machine. There is only one instruction.</p>
+    <p class="say big">Again.</p>
+    <div class="row">
+      <button class="btn primary" id="againBtn" type="button">Again</button>
+      <label class="check"><input type="checkbox" id="breathe"> Breathe with it</label>
+    </div>
+    <p class="hint">One lap is ten seconds: about the length of a slow breath, in and out.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="pi" data-title="Fences around pi">
+  <div class="stage"><canvas aria-label="A circle trapped between two polygons"></canvas></div>
+  <div class="text">
+    <h2>Fences around pi</h2>
+    <p class="say">Track it between polygons doubling their sides and it gives up pi, digit by digit.</p>
+    <p class="say">Archimedes stopped at 96 sides around 250 BC. These keep going.</p>
+    <div class="ctl">
+      <label for="piK">Sides: <b id="piN" class="num">6</b></label>
+      <input type="range" id="piK" min="0" max="17" step="1" value="0">
+    </div>
+    <div class="readout" id="piRead"></div>
+    <div class="row">
+      <button class="btn" id="piArch" type="button">Stop where Archimedes did</button>
+      <button class="btn" id="piFar" type="button">Keep going</button>
+    </div>
+    <details class="note"><summary>Field note</summary>
+      <p>Archimedes' <i>Measurement of a Circle</i> used inscribed and circumscribed 96-gons to show 3 10/71 &lt; &pi; &lt; 3 1/7. The gap between the fences shrinks like &pi;&sup3;/(2n&sup2;), so each doubling of sides buys roughly 0.6 of a decimal digit. At 786,432 sides it is about 2.5 &times; 10<sup>&minus;11</sup>, the film's "25 trillionths". The inset magnifies the fences until that gap is visible.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="wave" data-title="A loop unrolled">
+  <div class="stage"><canvas aria-label="A helix seen from above, the side, and edge-on"></canvas></div>
+  <div class="text">
+    <h2>A loop unrolled</h2>
+    <p class="say">From above, a loop goes nowhere.</p>
+    <p class="say">From the side, it never passes the same moment twice.</p>
+    <p class="say">Seen edge on, it is a wave. A wave is only a loop unrolled through time.</p>
+    <div class="ctl">
+      <label for="waveA">Point of view</label>
+      <input type="range" id="waveA" min="0" max="90" step="1" value="0">
+    </div>
+    <div class="row seg" role="group" aria-label="Views">
+      <button class="btn" data-wave="0" type="button">Above</button>
+      <button class="btn" data-wave="52" type="button">Side</button>
+      <button class="btn" data-wave="90" type="button">Edge on</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="circles" data-title="Circles on circles">
+  <div class="stage"><canvas aria-label="Circles turning on circles, drawing a figure eight"></canvas></div>
+  <div class="text">
+    <h2>Circles on circles</h2>
+    <p class="say">Stack circles on circles, each one turning faster, and their shadows add up to almost any shape you like.</p>
+    <p class="say">41 circles, every one of them a loop. Together they draw the symbol for forever.</p>
+    <div class="ctl">
+      <label for="epiK">Circles: <b id="epiN" class="num">41</b></label>
+      <input type="range" id="epiK" min="1" max="81" step="1" value="41">
+    </div>
+    <div class="row">
+      <button class="btn" id="epiDraw" type="button">Draw your own shape</button>
+      <button class="btn" id="epiInf" type="button">Back to forever</button>
+    </div>
+    <p class="hint" id="epiHint">Turn the circles down to 3 or 5 and watch forever lose its shape.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="two" data-title="Two loops">
+  <div class="stage"><canvas aria-label="Two loops tracing a Lissajous figure"></canvas></div>
+  <div class="text">
+    <h2>Two loops at once</h2>
+    <p class="say">When their speeds form a simple ratio, the curve closes and it traces that same path forever.</p>
+    <p class="say">Detune one loop by a hair and the curve never quite closes. It keeps drawing forever, and it never draws the same line twice.</p>
+    <div class="row seg" id="ratios" role="group" aria-label="Speed ratio"></div>
+    <div class="ctl">
+      <label for="detune">Detune: <b id="detuneN" class="num">0</b></label>
+      <input type="range" id="detune" min="0" max="100" step="1" value="0">
+    </div>
+    <div class="readout" id="twoRead"></div>
+    <label class="check"><input type="checkbox" id="twoListen"> Listen to the two loops</label>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="halt" data-title="Loops you must run">
+  <div class="stage"><canvas aria-label="The path of a number under the 3n+1 rule"></canvas></div>
+  <div class="text">
+    <h2>Some loops must be run</h2>
+    <p class="say">To a computer, a loop is a single jump backward. It can make that jump billions of times a second and never tire.</p>
+    <p class="say">In 1936, Alan Turing proved no program can always tell if a loop will finish or run forever. Some loops can only be understood by running them.</p>
+    <p class="say">Take a number. Even, halve it. Odd, triple it and add one. Start at 27 and it climbs as high as 9,232, then falls into a loop it can never leave: 4, 2, 1, 4, 2, 1.</p>
+    <pre class="code" id="prog"><span data-l="0">n ← <b id="progN">27</b></span>
+<span data-l="1">top: if n = 1, stop</span>
+<span data-l="2">     if n is even, n ← n ÷ 2</span>
+<span data-l="3">     otherwise,   n ← 3n + 1</span>
+<span data-l="4">     jump back to top</span></pre>
+    <form class="row" id="colForm">
+      <label for="colIn" class="sr">Start number</label>
+      <input id="colIn" inputmode="numeric" value="27" autocomplete="off" aria-label="Start number">
+      <button class="btn primary" type="submit">Run</button>
+      <button class="btn" type="button" id="colFinish">Finish now</button>
+      <label class="check"><input type="checkbox" id="colLog"> Log scale</label>
+    </form>
+    <div class="readout" id="colRead"></div>
+    <p class="say">Every number ever checked, past 295 quintillion of them, ends in that same loop. No one has ever proved that every number must.</p>
+    <details class="note"><summary>Field note</summary>
+      <p>Turing's 1936 paper "On Computable Numbers" shows there is no general procedure that decides halting. The 3n+1 (Collatz) conjecture has been machine-checked for every start below 2<sup>68</sup> &asymp; 2.95 &times; 10<sup>20</sup> (Barina, <i>J. Supercomputing</i>, 2021). Tao (2019) proved that almost all orbits reach almost bounded values, which is the strongest partial result, and still not a proof.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="mandel" data-title="Feed it back">
+  <div class="stage"><canvas aria-label="The Mandelbrot set"></canvas><div class="stage-read" id="mRead"></div></div>
+  <div class="text">
+    <h2>Feed a number back into itself</h2>
+    <p class="say">Square it, add <i>c</i>, again and again. For some values of <i>c</i>, the loop settles into a cycle. For others, it runs away to infinity.</p>
+    <p class="say">Color every <i>c</i> by how long its loop takes to escape, and the loops that never escape draw this. Its edge never runs out of detail.</p>
+    <p class="say">Spirals made of spirals made of smaller spirals, each one drawn by the same one-line loop. 12 million times deeper, the loop finds a copy of itself.</p>
+    <div class="row seg" role="group" aria-label="Tap to">
+      <button class="btn on" id="mZoomMode" type="button">Tap to zoom</button>
+      <button class="btn" id="mTraceMode" type="button">Tap to trace a loop</button>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="mDive" type="button">Dive 12 million times deeper</button>
+      <button class="btn" id="mReset" type="button">Reset</button>
+    </div>
+    <p class="hint">Zoom mode: tap to go 3&times; deeper, long-press or right-click to come back out.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="infinity" data-title="The point at infinity">
+  <div class="stage"><canvas aria-label="A sphere resting on a plane with a light at its top"></canvas></div>
+  <div class="text">
+    <h2>Where is infinity?</h2>
+    <p class="say">A loop that runs away runs off toward infinity. But where is that?</p>
+    <p class="say">Stand a sphere on the plane, a light at its top. Walk along a line and its shadow climbs the sphere toward the light. Walk forever in either direction and you arrive at the same point.</p>
+    <p class="say">Wrap the whole plane around the sphere and every straight line closes into a circle. They all pass through one extra point at the top: the point at infinity.</p>
+    <div class="row seg" role="group" aria-label="View">
+      <button class="btn on" id="infSide" type="button">Walk the line</button>
+      <button class="btn" id="infWrap" type="button">Wrap the plane</button>
+    </div>
+    <div class="ctl" id="infWalkCtl">
+      <label for="infWalk">Walk: <b id="infDist" class="num">0</b></label>
+      <input type="range" id="infWalk" min="-1000" max="1000" step="1" value="0">
+    </div>
+    <p class="say">Every loop that escapes the set climbs to that same point. And infinity is a loop of its own: square it, add <i>c</i>, and you are back at infinity.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="hopf" data-title="Linked circles">
+  <div class="stage"><canvas aria-label="Hopf fibration: linked circles filling space"></canvas></div>
+  <div class="text">
+    <h2>Every loop threaded through every other</h2>
+    <p class="say">One dimension up, space and its point at infinity make a sphere too. In 1931, Heinz Hopf filled it entirely with circles.</p>
+    <p class="say">No two of them touch. Yet every one is linked with every other exactly once.</p>
+    <p class="say">One of them runs through the point at infinity, so from here it looks like a straight line. Turn the sphere through the fourth dimension and each circle takes its turn as the line.</p>
+    <div class="ctl">
+      <label for="hopfB">Turn through the fourth dimension</label>
+      <input type="range" id="hopfB" min="0" max="360" step="1" value="0">
+    </div>
+    <p class="hint">Drag the picture to look around it.</p>
+    <p class="say">Einstein's first universe had this shape: finite, with no edge anywhere. Roger Penrose found the same twisting circles in rays of light.</p>
+    <p class="say big">Nothing here exists on its own.</p>
+    <details class="note"><summary>Field note</summary>
+      <p>Hopf (1931, <i>Math. Annalen</i>) showed the 3-sphere is a bundle of great circles over the 2-sphere; any two fibers have linking number one. Einstein's 1917 static cosmology took space to be a 3-sphere. Penrose's twistor theory starts from the Robinson congruence, a family of light rays whose twisting pattern is the Hopf fibration.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="ch" id="eons" data-title="Eon after eon">
+  <div class="stage"><canvas aria-label="A conformal diagram of eons beside a scene of the cosmos"></canvas></div>
+  <div class="text">
+    <h2>Forever is just the top edge</h2>
+    <p class="say">Penrose drew all of time on one page. Count time by light's reach and we are three quarters of the way to forever.</p>
+    <p class="say">He proposes that forever's edge is the next eon's big bang. Follow the eons back down and there may be no first floor at all.</p>
+    <div class="ctl">
+      <label for="eonStep" id="eonLabel">Step</label>
+      <input type="range" id="eonStep" min="0" max="10" step="1" value="0">
+    </div>
+    <div class="row">
+      <button class="btn" id="eonPrev" type="button">Back</button>
+      <button class="btn primary" id="eonNext" type="button">Next</button>
+      <label class="check" id="eonInsideWrap"><input type="checkbox" id="eonInside"> Look inside a head</label>
+    </div>
+    <div class="card" id="eonCard" aria-live="polite"></div>
+    <details class="note"><summary>Field note</summary>
+      <p>In a standard &Lambda;CDM model (Planck 2018 values), light has crossed 46 billion light-years of comoving distance since the bang, and will only ever cross about 63 billion: 0.74 of the conformal total. That is the "three quarters". Conformal cyclic cosmology is Penrose's proposal (<i>Cycles of Time</i>, 2010), not consensus. The claimed rings and "Hawking points" in the microwave background (An, Meissner, Nurowski &amp; Penrose 2020) were not confirmed by independent analysis (Jow &amp; Scott 2020). The web-and-brain comparison comes from Vazza &amp; Feletti (2020, <i>Frontiers in Physics</i>), who found similar network statistics across a scale ratio of about 10<sup>27</sup>. The neuron view here is a stylized rendering of the same generator.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="ch" id="whirl" data-title="A process, not a thing">
+  <div class="stage"><canvas aria-label="Water particles spiralling through a whirlpool"></canvas></div>
+  <div class="text">
+    <h2>A process, not a substance</h2>
+    <p class="say">Space and time are one fabric. Matter and energy are one substance. Matter and mind, perhaps one thing seen from outside and from within.</p>
+    <p class="say">A whirlpool looks like a thing, but not one drop of water stays in it. It is a loop. The water runs through.</p>
+    <p class="say">So is a flame, a wave, a living cell, a galaxy.</p>
+    <div class="readout" id="whirlRead"></div>
+    <div class="row">
+      <button class="btn primary" id="whirlFollow" type="button">Follow one drop</button>
+    </div>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="ch" id="thinker" data-title="Looking for the thinker">
+  <div class="stage"><canvas aria-label="Thoughts arising and passing"></canvas></div>
+  <div class="text">
+    <h2>Looking for the one who thinks</h2>
+    <p class="say">Look for the one who thinks and you find thoughts arising and passing.</p>
+    <p class="say">Look behind them for a thinker and nothing holds still long enough to be one.</p>
+    <p class="say">What is left is not nothing. It is open, aware, and everything appears in it.</p>
+    <div class="row">
+      <button class="btn primary" id="thinkBtn" type="button">Look for the thinker</button>
+    </div>
+    <p class="hint" id="thinkHint">Try to catch a thought. Tap one.</p>
+    <p class="say">The point is like that too. Everything passes through it. It is not a thing in the world. It is where the loop closes.</p>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="ch" id="wheeler" data-title="The eye looks back">
+  <div class="stage"><canvas aria-label="Wheeler's U, a delayed-choice experiment, and a linked pair"></canvas></div>
+  <div class="text">
+    <h2>The universe looks back</h2>
+    <div class="row seg" role="group" aria-label="Scene">
+      <button class="btn on" data-wh="u" type="button">Wheeler's U</button>
+      <button class="btn" data-wh="dc" type="button">Choose how to look</button>
+      <button class="btn" data-wh="ep" type="button">A linked pair</button>
+    </div>
+    <div id="whU">
+      <p class="say">John Wheeler drew the whole universe as a letter U. It starts small, grows, and at the far end, an eye looks back at its start.</p>
+      <p class="say">No phenomenon is a phenomenon, Wheeler said, until it is an observed phenomenon.</p>
+    </div>
+    <div id="whDC" hidden>
+      <p class="say">Until it is measured, quantum theory gives the light no single path, only both at once. Choose how to look after the light has set out, and you choose which history it shows.</p>
+      <div class="row">
+        <button class="btn primary" id="dcFire" type="button">Send a photon</button>
+        <button class="btn" id="dcBS" type="button" aria-pressed="true">Second splitter: in</button>
+        <label class="check"><input type="checkbox" id="dcAuto"> Keep sending</label>
+      </div>
+      <div class="readout" id="dcRead"></div>
+    </div>
+    <div id="whEP" hidden>
+      <p class="say">Two particles that met once stay linked. Measure both, however far apart, and their answers agree.</p>
+      <div class="ctl">
+        <label for="epA">Left detector angle: <b id="epAN" class="num">0°</b></label>
+        <input type="range" id="epA" min="0" max="90" step="1" value="0">
+      </div>
+      <div class="ctl">
+        <label for="epB">Right detector angle: <b id="epBN" class="num">0°</b></label>
+        <input type="range" id="epB" min="0" max="90" step="1" value="0">
+      </div>
+      <div class="row">
+        <button class="btn primary" id="epFire" type="button">Measure a pair</button>
+        <button class="btn" id="epMany" type="button">Measure 500</button>
+      </div>
+      <div class="readout" id="epRead"></div>
+    </div>
+    <p class="say">Then the universe does not just hold observers. Through them, it looks back at itself. Seeing and what is seen arise together. Neither comes first.</p>
+    <p class="say big">A loop that sees itself.</p>
+    <details class="note"><summary>Field note</summary>
+      <p>Wheeler proposed the delayed-choice thought experiment in 1978; Jacques et al. (<i>Science</i>, 2007) realized it with single photons. Loophole-free Bell tests (Hensen et al., Giustina et al., Shalm et al., 2015) confirmed the entanglement correlations shown here: agreement follows cos&sup2; of the angle between detectors, and neither side's results alone change, so nothing is signalled. In physics, "observed" means registered by an irreversible measurement. Whether that requires a mind is interpretation, not result; Wheeler's "participatory universe" is a philosophical reading he offered alongside the physics.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="ch" id="here" data-title="It is here">
+  <div class="stage"><canvas aria-label="All of space turning through the fourth dimension until infinity arrives at the center"></canvas></div>
+  <div class="text">
+    <h2>It was never far away</h2>
+    <p class="say">Everything in this film that went on forever came back. A circle through its first point. A line through infinity. A universe through its own end. A mind through itself.</p>
+    <p class="say">Now turn all of space through the fourth dimension. Everything infinitely far away, in every direction, is one point there. Keep turning, and that point comes to where you are.</p>
+    <div class="ctl">
+      <label for="hereB">Turn: <b id="hereN" class="num">0°</b></label>
+      <input type="range" id="hereB" min="0" max="180" step="1" value="0">
+    </div>
+    <p class="say">Every direction stays where it was. Your sky cannot tell inside from outside.</p>
+    <p class="say">Our eon will end as the last one did, in light that does not age. At the start, there was a point, and no telling how far away it was.</p>
+    <p class="say big">It was never far away. It is here.</p>
+    <p class="say">From outside, a point has no size. From inside, it has no edge.</p>
+    <button class="btn primary hold" id="holdBtn" type="button">Press and hold the point</button>
+    <p class="say big final">You are not a small thing inside an endless universe. You are the point where it comes back to itself.</p>
+    <button class="btn" id="againTop" type="button">Again</button>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <details>
+      <summary>The narration, in full</summary>
+      <div id="transcript" class="transcript"></div>
+    </details>
+    <details>
+      <summary>Sources</summary>
+      <ul class="sources">
+        <li>Archimedes, <i>Measurement of a Circle</i>, c. 250 BC.</li>
+        <li>A. M. Turing (1936). On computable numbers, with an application to the Entscheidungsproblem. <i>Proc. London Math. Soc.</i></li>
+        <li>D. Barina (2021). Convergence verification of the Collatz problem. <i>J. Supercomputing</i> 77.</li>
+        <li>T. Tao (2022). Almost all orbits of the Collatz map attain almost bounded values. <i>Forum of Math, Pi</i>.</li>
+        <li>H. Hopf (1931). &Uuml;ber die Abbildungen der dreidimensionalen Sph&auml;re auf die Kugelfl&auml;che. <i>Math. Annalen</i> 104.</li>
+        <li>A. Einstein (1917). Kosmologische Betrachtungen zur allgemeinen Relativit&auml;tstheorie.</li>
+        <li>R. Penrose (2010). <i>Cycles of Time</i>. Bodley Head.</li>
+        <li>D. An, K. Meissner, P. Nurowski, R. Penrose (2020). Apparent evidence for Hawking points in the CMB sky. <i>MNRAS</i> 495.</li>
+        <li>D. Jow, D. Scott (2020). Re-evaluating evidence for Hawking points in the CMB. <i>JCAP</i>.</li>
+        <li>Planck Collaboration (2020). Planck 2018 results VI: Cosmological parameters. <i>A&amp;A</i> 641.</li>
+        <li>F. Vazza, A. Feletti (2020). The quantitative comparison between the neuronal network and the cosmic web. <i>Frontiers in Physics</i> 8.</li>
+        <li>J. A. Wheeler (1978). The "past" and the "delayed-choice" double-slit experiment. In <i>Mathematical Foundations of Quantum Theory</i>.</li>
+        <li>V. Jacques et al. (2007). Experimental realization of Wheeler's delayed-choice gedanken experiment. <i>Science</i> 315.</li>
+        <li>B. Hensen et al. (2015). Loophole-free Bell inequality violation. <i>Nature</i> 526.</li>
+      </ul>
+    </details>
+    <p class="small">Narration adapted from the transcript of a short film about loops. Every picture here is drawn live by a loop in your browser.</p>
+  </div>
+</footer>
+
+</main>
+
+<script src="js/core.js"></script>
+<script src="js/loops.js"></script>
+<script src="js/infinity.js"></script>
+<script src="js/cosmos.js"></script>
+<script src="js/mind.js"></script>
+</body>
+</html>
