@@ -2,6 +2,8 @@
 
 An interactive companion to [a short film about loops](https://www.youtube.com/watch?v=M_cSeqG8PEk): from a single point, around a circle, out to infinity, through eons of cosmic history, and back to the one looking.
 
+**Open it: <https://sparkly-quasar.github.io/eyes-of-the-universe/>**
+
 The aim is simple. Spend fifteen quiet minutes with these ideas and come away holding, even briefly, that we are the universe observing itself.
 
 ## The chapters
