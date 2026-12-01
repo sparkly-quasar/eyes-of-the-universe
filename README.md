@@ -1,6 +1,6 @@
 # Eyes of the Universe
 
-An interactive walk through a short film about loops: from a single point, around a circle, out to infinity, through eons of cosmic history, and back to the one looking.
+An interactive companion to [a short film about loops](https://www.youtube.com/watch?v=M_cSeqG8PEk): from a single point, around a circle, out to infinity, through eons of cosmic history, and back to the one looking.
 
 The aim is simple. Spend fifteen quiet minutes with these ideas and come away holding, even briefly, that we are the universe observing itself.
 
@@ -52,6 +52,6 @@ A few numbers were computed rather than taken on faith. The minibrot at the end 
 
 ## Credit
 
-Narration adapted from the transcript of a short film about loops. Visuals and code are original.
+The narration, and the journey it takes, come from [this film](https://www.youtube.com/watch?v=M_cSeqG8PEk). All credit for the words and the vision belongs to its creator; please watch the original. This app is a companion to it, made to help hold its ideas: the interactive visuals and code are original.
 
 Licensed under the GNU GPL v2 (see `LICENSE`).
